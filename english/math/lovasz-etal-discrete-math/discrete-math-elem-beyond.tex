@@ -2768,6 +2768,7 @@ This is the Gauss trick.
 \end{reflection}
 
 \begin{reflection}[Using a Technique I Learned Previously]
+    \label{ref:finite-diffs}
     I thought of the previous exercise (\ref{ex:2.1.5}) more generally. It is a finite sum of products of two numbers which are in arithmetic progression:
     \[
         S_n=a_1\cdot b_1+a_2\cdot b_2+\dots+a_n\cdot b_n\mid a_1,a_2,\dots,a_n\text{ and }b_1,b_2,\dots,b_n\text {are in A.P.}
@@ -3433,7 +3434,7 @@ The exact value is $96.686\%$.
 
 Thus, the professor can expect to lose only about 3 times in 100 attempts!
 
-\section{Review Exercises}
+\section*{Review Exercises}
 \begin{exercise}
     \label{ex:2.5.1}
     What is the following sum?
@@ -3483,7 +3484,125 @@ I conjecture that the sum is
     \]
 
     Now comes the hard part of proving it using a combinatorial argument.
+
+    I believe I have found the inductive proof that uses the combinatorial identity \ref{eq:n-1ck-1} in its inductive hypothesis, because we must express $\dbinom{k+1}{i}$ in terms of $\dbinom{k}{i}$. However, it is expected to be too long to type in its entirety. The general idea is:
+
+    Given 
+    \[
+        0\cdot\binom{k}{0}+1\cdot\binom{k}{1}+\dots+(k-1)\cdot\binom{k}{k-1}+k\cdot\binom{k}{k}=\frac{k}{2}\cdot2^k
+    \]
+    we want to show that
+    \[
+        0\cdot\binom{k+1}{0}+1\cdot\binom{k+1}{1}+\dots+(k-1)\cdot\binom{k+1}{k-1}+k\cdot\binom{k+1}{k}+(k+1)\binom{k+1}{k+1}\text{ equals }\frac{k+1}{2}\cdot2^{k+1}
+    \]
+
+    The right-hand side of the above equation simplifies to $(k+1)\cdot2^k=k\cdot2^k+2^k$.
+
+    \tbd
 \end{reflection}
+\begin{exercise}
+    \label{ex:2.5.3}
+    Prove the following identities:
+    \begin{enumerate}[label=\alph*)]
+        \item 
+            \begin{equation}
+                \label{idt:ap-gp-series}
+                1\cdot2^0+2\cdot2^1+3\cdot2^2+\dots+n\cdot2^{n-1}=(n-1)\cdot2^n+1
+            \end{equation}
+        \item
+            \begin{equation}
+                \label{idt:sum-of-cubes}
+                1^3+2^3+3^3+\dots+n^3=\frac{n^2(n+1)^2}{4}
+            \end{equation}
+        \item 
+            \begin{equation}
+                \label{idt:sum-3ton}
+                1+3+9+\dots+3^{n-1}=\frac{3^n-1}{2}
+            \end{equation}
+
+    \end{enumerate}
+\end{exercise}
+\textbf{Solution}. 
+\begin{reflection}
+    Identity \ref{idt:ap-gp-series} is the closed-form formula for the so-called \emph{arithmetico-geometric} series. I am curious about the general case:
+    \[
+        a\cdot{g}+(a+d)\cdot{gr}+(a+2d)\cdot{gr^2}+\dots+(a+(n-1)d)\cdot{gr^{n-1}}
+    \]
+    I wonder why the authors chose not to let readers conjecture the formula first and then prove it using induction. Revealing the answer makes it easier!
+
+    What, if any, can be combinatorial arguments to prove these identities?
+\end{reflection}
+    \begin{enumerate}[label=\alph*)]
+        \item An inductive proof is rather straightforward. We realize 
+            \[
+                [(\boldsymbol{k-1})2^{\boldsymbol{k}}+1]+(k+1)2^k=k2^k-\cancel{2^k}+1+k2^k+\cancel{2^k}=2k2^k+1=\boldsymbol{k}2^{\boldsymbol{k+1}}+1
+            \]
+            proving the hypothesis.
+
+            I am more interested in solving the general case!
+
+        \item For this one, we can use the finite differences (reflection \ref{ref:finite-diffs}) `hammer', because the closed-form formula is a polynomial in $n$. An inductive proof also feels straightforward. I omit it here.
+            
+            Another observation: The above sum of the first $n$ perfect cubes equals the square of the $n^{\text{th}}$ \emph{triangular number}, which is the sum of the first $n$ natural numbers: $\frac{n(n+1)}{2}$.
+
+            Also, assuming the closed-form formula, we observe that the difference between the sum $S_n$ of the first $n$ perfect cubes and the sum $S_{n-1}$ of the first $n-1$ perfect cubes is the $n^{\text{th}}$ perfect cube itself:
+            \[
+                S_n-S_{n-1}=\frac{n^2(n+1)^2}{4}-\frac{(n-1)^2n^2}{4}=\frac{n^2}{4}(2n)(2)=n^3
+            \]
+        \item This one is the a geometric series
+            \[
+                a+ar+ar^2+\dots+ar^{n-1}
+            \]
+            which can be shown to evaluate to 
+            \[
+                \frac{a(r^n-1)}{r-1}
+            \]
+            by a Gauss-like trick. Substitute $a=1,r=3$ above, and we get the desired result.
+    \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.4}
+    Prove by induction on $n$ that
+
+    \begin{enumerate}[label=\alph*)]
+        \item $n^2-1$ is a multiple of $4$ if $n$ is odd.
+        \item $n^3-n$ is a multiple of $6$ for every $n$.
+    \end{enumerate}
+
+\end{exercise}
+\textbf{Solution}.  
+    \begin{enumerate}[label=\alph*)]
+        \item This is equivalent to proving that $(2k-1)^2-1=4k^2-4k+\cancel{1}-\cancel{1}=4\cdot k(k-1)$ is a multiple of $4$ for any integer $k$, which it is. The inductive argument is straightforward.
+        \item We use induction on $n$.
+            \begin{proof}
+                Proposition $\mathbb{P}(n):\exists m\in\mathbb{N}\mid n^3-n=6m\;\forall n\in\mathbb{N}$.
+
+                Base case: Let $n=1$. Then, $\mathbb{P}(1)$ asks us to find $m$ such that $1^3-1=0$ is a multiple of $6$. $m=0$. Therefore, the proposition holds for $n=1$.
+
+                Inductive Hypothesis: Let $\mathbb{P}(n)$ hold for some natural number $n=k$. Then,
+                \[
+                    \exists{m}\in\mathbb{N}\mid{k^3-k}=6m
+                \]
+                Then, the left-hand side of $\mathbb{P}(k+1)$ would be:
+                \[
+                    (k+1)^3-(k+1)=k^3-k+3k^2+3k=6m+3k(k+1)=6m+3\cdot2r=6(m+r)\;\text{for some }r\in\mathbb{N}
+                \]
+
+                ($3k(k+1)=3\cdot2r=6r$, because $k(k+1)$, the product of two consecutive numbers, is even (from exercise \ref{ex:2.1.1}).)
+                
+            \end{proof}
+    \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.5}
+    There is a class of $40$ girls. There are $18$ girls who like to play chess, and $23$ who like to play soccer. Several of them like biking. The number of those who like to play both chess and soccer is $9$. There are $7$ girls who like chess and biking, and $12$ who like soccer and biking. There are $4$ girls who like all three activities.  In addition we know that everybody likes at least one of these activities. How many girls like biking?
+\end{exercise}
+\textbf{Solution}. Applying the Inclusion-Exclusion formula for 3 sets (equation \ref{eq:inclusion-exclusion-formula-3-sets}), we get $23$:
+\[
+    40=0+18+23+x-(9+12+7)+4
+\]
+\[
+    \therefore{x}=23
+\]
+
 
 
 
