@@ -242,6 +242,14 @@ The aim of this book is not to cover `discrete mathematics' in depth (it should 
 \dots
 
 Another important ingredient of mathematics is problem solving. You won't be able to learn any mathematics without dirtying your hands and trying out the ideas you learn about in the solution of problems. To some, this may sound frightening, but in fact, most people pursue this type of activity almost every day: Everybody who plays a game of chess or solves a puzzle is solving discrete mathematical problems. The reader is strongly advised to answer the questions posed in the text and to go through the problems at the end of each chapter of this book. Treat it as puzzle solving, and if you find that some idea that you came up with in the solution plays some role later, be satisfied that you are beginning to get the essence of how mathematics develops.
+\textbf{
+    We hope that we can illustrate that mathematics is a building, where
+results are built on earlier results, often going back to the great Greek
+mathematicians; that mathematics is alive, with more new ideas and more
+pressing unsolved problems than ever; and that mathematics is also an art,
+where the beauty of ideas and methods is as important as their difficulty
+or applicability.
+}
 }
 
 \chapter{Let's Count!}
@@ -669,7 +677,7 @@ Two extremities as far as union $\mathbb{U}$ of two sets is concerned are 1) one
 \textbf{Solution}.
     \begin{enumerate}[label={(\alph*)}]
         \item $\mathbb{A}\cap\mathbb{B}=\{1,3\}$.
-        \item $\emptyset$\footnote{We are sensitive to both the difficulty of one's sex-assignment at birth and we are sensitive to one's gender identity, but to keep things simple, we stick to the `binary notions' of human body.}
+        \item $\emptyset$\footnote{We are sensitive to the difficulty of one's sex-assignment at birth and one's gender identity, but to keep things simple, we stick to the `binary notions' of human body.}
         \item $\{2\}$.
     \end{enumerate}
 \begin{exercise}
@@ -3169,10 +3177,10 @@ The book also describes one solution.  However, it states:
      Since these notes are also a journal of sorts, I admit that I went wrong here and I realized my mistake \textbf{only after checking my answers} for an exercise that appeared later in this section (see exercise \ref{ex:2.3.1} below). Clearly, I didn't consider all the $2$-subsets ($\binom{4}{2}=6$) of the $4$-set\footnote{And I can't believe that!}. The correct formula is: 
     \begin{equation}
         \begin{aligned}
-        n&=n_{\mathbb{U}\setminus{\mathbb{A\cup B\cup C\cup D}}\\
-         &\quad+(n_{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}}+n_{\mathbb{D}})\\
-            &\quad-(n_{\mathbb{A\cap B}}+n_{\mathbb{A\cap C}}+n_{\mathbb{A\cap D}}+n_{\mathbb{B\cap C}}+n_{\mathbb{B\cap D}}+n_{\mathbb{C\cap D}})\\
-            &\quad+(n_{\mathbb{A\cap B\cap C}}+n_{\mathbb{A\cap B\cap D}}+n_{\mathbb{A\cap C\cap D}}+n_{\mathbb{B\cap C\cap D}})\\
+            n&=n_{\mathbb{U}\setminus{\mathbb{A\cup B\cup C\cup D}}}\\
+            &\quad+(n_{{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}}+n_{\mathbb{D}})}\\
+            &\quad-(n_{{\mathbb{A\cap B}}+n_{\mathbb{A\cap C}}+n_{\mathbb{A\cap D}}+n_{\mathbb{B\cap C}}+n_{\mathbb{B\cap D}}+n_{\mathbb{C\cap D}})}\\
+            &\quad+(n_{{\mathbb{A\cap B\cap C}}+n_{\mathbb{A\cap B\cap D}}+n_{\mathbb{A\cap C\cap D}}+n_{\mathbb{B\cap C\cap D}})}\\
          &\quad-(n_{\mathbb{A\cap B\cap C\cap D}})
         \end{aligned}
         \label{eq:inclusion-exclusion-formula-4-sets}
@@ -3646,10 +3654,43 @@ Let's describe it in terms of $17$ sets (the set of all boys in the class and it
     \end{equation}
 
     \begin{enumerate}[label=\alph*)]
-        \item  
+        \item Since we do not know any of $q_1,q_2,q_3,q_4,q_5$, we can't determine $n$. Any example with values that satisfy the constraints for any two arbitrary sets proved in solutions to exercises \ref{ex:1.2.13} and \ref{ex:1.2.15} can demonstrate this fact.
+        \item 
+            \begin{enumerate}[label=\arabic*)]
+                \item Equation \ref{eq:4-sets-in-action} can reach a maximum value for $n$ when the values subtracted reach a minimum. Since these are cardinalities of sets, the minimum value of any of $a,b,\dots,q5$ is $0$. In particular, for the maximum value of $n$, $(x+y+z+u+v+w)$ must be zero which means the summands, because they are all nonnegative, must all be $0$. If they are all zero, by the restrictions above, all of $q_1,q_2,q_3,q_4,q_5$ are zero. Therefore, the maximum value of $n$ is $a+b+c+d$.
+                \item \tbd
+            \end{enumerate}
     \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.7}
+    We select $38$ even positive integers, all less than $1000$. Prove that there will be two of them whose difference is at most $26$.
+\end{exercise}
+\textbf{Solution}. 
+\begin{reflection}
+    I spent quite some time on this one. My focus was lost a bit, but I regained composure.
+\end{reflection}
+\begin{proof}
+    We argue indirectly. 
 
+    Let there be no two numbers, of the $38$ numbers we selected, whose difference is at most $26$. This implies that the difference between \emph{any two numbers in is at least $28$}. 
 
+    Since we selected unique positive even numbers in $(0,1000)$, they are totally ordered. We can arrange them in an increasing sequence
+    \[
+        a_1,a_2,\dots,a_{37},a_{38}\mid{a_i}<a_{i+1}\;1\leq{i}\leq{37}
+    \]
+
+    Since $a_1\geq2$,
+    \[
+        a_i\geq2+28(i-1)
+    \]
+    \[
+        \therefore{a_{38}}\geq2+28(37)\geq1038\geq1000
+    \]
+    This is a contradiction. Our assumption "there are no two numbers whose difference is at most $26$" is false. Therefore, in our selection of $38$ numbers, there \emph{are} two whose difference is at most $26$.
+\end{proof}
+\begin{reflection}
+    I believe the proof is correct. In the age of mathematics assisted by A.I., where the millennium problems are falling rapidly\footnote{Riemann Hypothesis was solved in November 2026!}, I feel the need of learning Lean, a proof assistant. I want to read Kevin Hartnett's \emph{The Proof in the Code} \cite{hartnett2026}, hopefully soon. In particular, I want to understand what Lean is all about and how to make sure such small proofs are made \emph{permanent} by coding them in a programming language and verifying them on a computer. Noteworthy is also the essay by Alfred Tarski, Truth and Proof \cite{tarski1969}.
+\end{reflection}
 
 
 
