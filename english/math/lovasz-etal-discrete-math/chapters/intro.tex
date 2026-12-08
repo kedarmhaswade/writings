@@ -1,0 +1,63 @@
+\chapter*{}
+\thispagestyle{empty} % Remove headers and footers
+
+\vspace*{\fill} % Push the text vertically down the page
+
+\begin{center}
+    \textit{These solutions are mainly for my idea of fun, but are also dedicated to all the combinatorists past and present.}
+\end{center}
+
+\vspace*{\fill} % Center the text vertically on the page
+\cleardoublepage
+
+% A.I. Declaration 
+\begin{mybox}[How I have Used A.I. in This Work]
+    Update on 27 September 2026: I have used ChatGPT to draw a few tikz pictures in this work.
+
+    I can't believe I had an urge to write this declaration. A number of developments in the `outside world' dominated currently by the achievements of A.I. prompted me to do this. As I read this book and solved problems from it, I decided to write down how I have used A.I. (by that I mean Large Language Models, A.I. coding assistants, etc.) in this work. I will make this a practice. This policy is maintained throughout this work. The current A.I. models appear as L.L.M's first. Therefore, A.I. and L.L.M. mean the same thing in the context of this work.
+    \begin{enumerate}
+        \item By default, I have not discussed the exposition or problems with an L.L.M. If a particular topic is discussed with an L.L.M, it is mentioned. If there's no mention, I guarantee that no `conversation with L.L.M' is involved.
+        \item All programs are written without a coding assistant, unless stated otherwise explicitly. Minimum editing, code-completion facilities of an I.D.E. are used.
+        \item Solutions to all the problems in this book (unlike, for example, Knuth's books) are known. There is no reason for me to consult an L.L.M, except when the given exposition and/or solutions are unclear or incorrect. Again, such occurrences are expected to be few, if any.
+        \item I do not hate A.I. It's just that, for whatever reason, I don't feel the need to solicit its help in understanding known material lucidly presented in this book.
+    \end{enumerate}
+    \label{box:aipolicy}
+\end{mybox}
+% A.I. Declaration 
+\newpage
+\begin{reflection}[Introduction]
+    These are the author's solutions to the problems from this amazing textbook (\cite{lovasz-etal}). They may occasionally sound like author's conversation with the reader (or even himself). Even if they are personal and appear in the public domain, they may help the reader, although the author isn't exactly sure how. He wrote them for 0) the love of mathematics and writing, 1) \LaTeX{} practice (of writing hopefully readable mathematics, albeit longer than appearing in standard texts), and 2) reliable archival (paper, on which most work is created, tends to get lost) that incurs minimal overhead.
+
+    These notes are interspersed with `reflection boxes' like this one. They are meant to express author's `rough' thinking process (mental catharsis of sorts), of which frustration is often an inseparable part. The author writes mostly in first person for an authentic conversational tone.
+
+    My best friend, Deepa Joshi, once asked me to write about the `trail of events' that led to whatever I was reading at the time she observed that I had opened yet another `good book.' I try to fulfill her wish: Reading Don Knuth's books is what I normally do\footnote{His books are like mathematical axioms; I don't need a `trail of events' that lead me to his books.}. While reading one of his books, it occurred to me that fixing some big gaps in my understanding of discrete mathematics (maybe I have forgotten things) would be a step in the right direction. I chose two books, from a wondrous garden of excellent books on combinatorics\footnote{The choice is very, very difficult.}: 1) Lov\'asz's present book (\cite{lovasz-etal}), which is supposedly elementary (at least partly), and 2) Robert Beeler's book, \emph{How to Count}.
+
+    So, I am starting with solutions to the problems from this book. I may occasionally write about the exposition, but, unlike my other attempts, these notes are primarily my solutions to the problems occurring in the book.
+
+    Why Lov\'asz? Because he is one\footnote{One other is the great Richard Stanley; I need to work hard to enjoy his book, Enumerative Combinatorics, which I plan to defer reading for now.} of Knuth's `heroes of combinatorics' (\cite{bhavana-knuth}). Another reason was that I had access to the digital copy of this book\footnote{Thanks to Springer, who made it available legally to the public during the recent pandemic years.}.
+
+\end{reflection}
+
+\section{Preface}
+
+\epigraph[author={Paul Halmos}, source={I Want to be a Mathematician \cite{halmos-iwtbam}}, width={0.7\textwidth}]
+{
+    Audience, level, and treatment--a description of such matters is what prefaces are supposed to be about.
+}
+
+\epigraph[author={Lov\'asz et.al.}, width={0.7\textwidth},source={Preface to \cite{lovasz-etal}}]
+{
+The aim of this book is not to cover `discrete mathematics' in depth (it should be clear from the description above that such a task would be ill-defined and impossible anyway). Rather, we discuss a number of selected results and methods, mostly from the areas of combinatorics and graph theory, with a little elementary number theory, probability, and combinatorial geometry.
+
+\dots
+
+Another important ingredient of mathematics is problem solving. You won't be able to learn any mathematics without dirtying your hands and trying out the ideas you learn about in the solution of problems. To some, this may sound frightening, but in fact, most people pursue this type of activity almost every day: Everybody who plays a game of chess or solves a puzzle is solving discrete mathematical problems. The reader is strongly advised to answer the questions posed in the text and to go through the problems at the end of each chapter of this book. Treat it as puzzle solving, and if you find that some idea that you came up with in the solution plays some role later, be satisfied that you are beginning to get the essence of how mathematics develops.
+\textbf{
+    We hope that we can illustrate that mathematics is a building, where
+results are built on earlier results, often going back to the great Greek
+mathematicians; that mathematics is alive, with more new ideas and more
+pressing unsolved problems than ever; and that mathematics is also an art,
+where the beauty of ideas and methods is as important as their difficulty
+or applicability.
+}
+}

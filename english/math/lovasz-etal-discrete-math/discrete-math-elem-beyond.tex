@@ -183,6 +183,13 @@
 \author{Kedar Mhaswade}
 \date{23 August 2026\tiny{ (start date)}}
 
+
+% working on these chapters, so include only that
+\includeonly{
+    chapters/chapter03.tex
+}
+% working on these chapters, so include only that
+
 \begin{document}
 \maketitle
 \tableofcontents
@@ -190,23 +197,8 @@
 \cleardoublepage
 \include{chapters/intro.tex}
 \include{chapters/chapter01.tex}
-\chapter{Binomial Coefficients and Pascal's Triangle}
-\section{The Binomial Theorem}
-The exposition is worth reproducing verbatim (with some emphasis):
-
-The issue is to compute powers of the simple algebraic expression $(x+y)$ \dots Think of expanding 
-\[
-    (x+y)^5=(x+y)(x+y)(x+y)(x+y)(x+y)
-\]
-\emph{so that we get rid of all parentheses. \textbf{We get each term in the expansion by selecting one of the two terms in each factor, and multiplying them}}. If we choose $x$, say $2$ times, then we must choose $y$ three times, and so we get $x^2y^3$.
-
-
-
-
-
-
-
-
+\include{chapters/chapter02.tex}
+\include{chapters/chapter03.tex}
 \printbibliography
 
 \end{document}

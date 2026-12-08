@@ -1,0 +1,1122 @@
+\chapter{Combinatorial Tools}
+\begin{reflection}
+    Progress feels good. I started with this book on 20 August 2026. Today is 20 October 2026. Through other commitments, distractions, shifting desires, (temporary) loss or lack of creative argumentation and/or memory, I have reached the end of the first chapter. I hope I continue this momentum. Will it get easier, easier meaning less time-consuming, more intuitive, and more rewarding? Will the knowledge stay with me? Perhaps. I stay guided by what Alan Kay told Bret Victor \cite{knowledge-perfume}:
+    \epigraph[author={Alan Kay},source={\cite{knowledge-perfume}}]{
+    I think the trick with knowledge is to "acquire it, and forget all except the perfume" -- because it is noisy and sometimes drowns out one's own "brain voices". The perfume part is important because it will help find the knowledge again to help get to the destinations the inner urges pick.
+}
+
+    I am not exactly sure what my `inner urges' to study discrete mathematics are, but for now, I want to do the ground work to enjoy playing and solving games and puzzles and appreciate Knuth's Volume 4A \cite{knuth-v4a}. 
+\end{reflection}
+
+\section{Induction}
+\begin{definition}[Principle of Mathematical Induction]
+    Suppose that we want to prove a property of positive integers. Also suppose that we can prove two facts:
+    \begin{enumerate}[label=\alph*)]
+        \item $1$ has the property, and
+        \item Whenever $n; n>1$ has the property, then $n+1$ also has that property\footnote{For some reason, the book favors: "Whenever $n-1; n>1$ has the property, then $n$ also has that property;" we'll stick to $P(n)\implies P(n+1)$, rather than $P(n-1)\implies P(n)$, however. Clearly, it is a question of preference.}
+    \end{enumerate}
+    Then, every natural number has that property.
+\end{definition}
+\begin{exercise}
+    \label{ex:2.1.1}
+    Prove, using induction but also without it, that $n(n+1)$ is an even number for every nonnegative integer $n$.
+\end{exercise}
+\begin{reflection}
+    Only for practice.
+\end{reflection}
+\textbf{Solution}.
+\begin{proof}
+    We use mathematical induction. Let $P(n)$ be the proposition that $n(n+1)$ is even $\forall n>0$.
+
+    \textbf{Base case}. We prove that $P(n)$ is true for $n=1$. That is, $P(1)$ is true.
+
+    By definition, $P(1)=1(1+1)=1\cdot 2=2$. Since $2$ is even, $n(n+1)$ is even and $P(1)$ is true.
+
+    \textbf{Inductive hypothesis}. Let $P(n)$ be true for some $n=k$, that is, $k(k+1)$ is even. Therefore,
+    \begin{equation}
+        \label{eq:kk+1even}
+        k(k+1)=2m\mid m\in\mathbb{N}
+    \end{equation}
+    We will show that $P(k+1)=(k+1)(k+2)$ is even.
+    \begin{align*}
+        (k+1)(k+2)&=k^2+2k+k+2\\
+        &=k^2+k+2k+2\\
+        &=2m+2(k+1)\text{ (from equation [\ref{eq:kk+1even}])}\\
+        &=2(m+k+1)\text{ (which is even, by definition)}
+    \end{align*}
+    Therefore, $P(k+1)$ is even. The property holds for all $n\in\mathbb{N}$.
+\end{proof}
+\begin{proof}
+    We use contradiction.
+
+    Let $n(n+1)$ be odd. Since the product of two numbers is odd, they must be odd. Thus, $n$ and $n+1$ are both odd. The difference between them is $n+1-n=1$. That is a contradiction because the difference between any two odd numbers must be even.
+
+    Therefore, $n(n+1)$ is even.
+\end{proof}
+\begin{exercise}
+    \label{ex:2.1.2}
+    Prove by induction that the sum of the first $n$ positive integers is $\frac{n(n+1)}{2}$.
+\end{exercise}
+\textbf{Solution}.
+It's fairly straightforward to realize that 
+\[
+    \frac{n(n+1)}{2}+(n+1)=\frac{(n+1)(n+2)}{2}
+\]
+, which proves the result.
+\begin{exercise}
+    \label{ex:2.1.3}
+    Observe that $n(n+1)/2$ is the number of handshakes among $n+1$ people. 
+
+    Suppose that everyone counts only handshakes with people older than him/her (pretty snobbish, isn't it?). Who will count the largest number of handshakes? How many people count $6$ handshakes? (We assume that no two people have exactly the same age.)
+
+    Give a proof of the result of exercise [\ref{ex:2.1.2}], based on your answers to these questions.
+\end{exercise}
+\textbf{Solution}.
+$n+1$ people convened. Everyone shook hands with everyone else. After they are done, an observer asks each person, "How many times did \emph{you} shake hands?". Since each of the $n+1$ people shook hands with $n$ other people, everyone says, "$n$ times." The observer concludes that the combined number of `shaking hands' of $n+1$ people, $T$, is $n(n+1)$.
+
+However, is $T$ the number of `handshakes'? No! Since a handshake comprises two shaking hands, the observer must have counted each handshake twice. Therefore, the number of handshakes among $n+1$ people is $\frac{T}{2}=\frac{n(n+1)}{2}$.
+
+\begin{reflection}
+    I got distracted a bit at this point. I knew I was close to seeing the connection between this and the previous problem, but there was a gap. [More time elapsed ...] I think I see it now ...
+\end{reflection}
+
+Counting $T$ and then halving it is equivalent to imposing an order on counting. Here is a way to impose the order after ensuring that each person has a unique age.:
+\begin{enumerate}
+    \item A person, p1, arrives at the scene and sits. There's no handshake yet.
+    \item An older person, p2, arrives. p1 gets up in reverence and shakes hands with p2. Both sit. The number of handshakes is $1=\frac{1\times2}{2}=1$.
+    \item A still older person, p3, arrives. p1 and p2 get up in reverence and shake hands with p3 in order. The number of handshakes is now $1+2=\frac{2\times3}{2}=3=1+2$.
+    \item A still older person, p4, arrives. p1, p2, and p3 get up in reverence and shake hands with p4 in order. The number of handshakes is now $3+3=\frac{3\times4}{2}=6=1+2+3$.
+    \item A still older person, p5, arrives. p1, p2, p3, p4 get up in reverence and shake hands with p5 in order. The number of handshakes is now $6+4=\frac{4\times5}{2}=10=1+2+3+4$.
+    \item The pattern continues. After p(n+1) has arrived, we have $\frac{n(n+1)}{2}=1+2+3+\dots+n$ handshakes.
+\end{enumerate}
+\begin{exercise}
+    \label{ex:2.1.4}
+    Give a proof of exercise [\ref{ex:2.1.2}], based on Figure [\ref{fig:sum-of-n}].
+    \begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+    dot/.style={circle, draw=black, line width=0.5pt,
+                minimum size=2.2mm, inner sep=0pt},
+    solid/.style={dot, fill=black},
+    empty/.style={dot, fill=white}
+]
+
+\def\dx{0.8}  % horizontal spacing
+\def\dy{0.8}  % vertical spacing
+
+% ================================================
+% Left figure: triangular array of solid circles
+% ================================================
+
+\foreach \row in {1,...,5} {
+    \foreach \col in {1,...,\row} {
+        \node[solid] at ({(\col-1)*\dx},{-(\row-1)*\dy}) {};
+    }
+}
+
+% ================================================
+% Right figure: triangular solid region, empty above
+% ================================================
+
+\begin{scope}[xshift=5.0cm]
+    \foreach \row in {1,...,5} {
+        \foreach \col in {1,...,5} {
+            \ifnum\col>\row
+                \node[empty] at ({(\col-1)*\dx},{-(\row-1)*\dy}) {};
+            \else
+                \node[solid] at ({(\col-1)*\dx},{-(\row-1)*\dy}) {};
+            \fi
+        }
+    }
+\end{scope}
+\end{tikzpicture}
+        \caption{The sum of the first $n$ integers (Tikz code by ChatGPT; Thanks!)}
+  \label{fig:sum-of-n}
+\end{figure}
+\end{exercise}
+\textbf{Solution}.
+This is the Gauss trick.
+\begin{exercise}
+    \label{ex:2.1.5}
+    Prove the following identity:
+    \begin{equation}
+        \label{eq:1.2+2.3+...}
+        1\cdot2+2\cdot3+3\cdot4+\dots+(n-1)\cdot n=\frac{(n-1)\cdot n\cdot(n+1)}{3}
+    \end{equation}
+\end{exercise}
+\textbf{Solution}.
+\begin{reflection}
+    Discovering a closed-form formula for an expression such as the left-hand side of the identity [\ref{eq:1.2+2.3+...}] (of course, without using the mathematical induction) is tricky; proving an established truth using induction is easier. Perhaps that is why P\'olya\footnote{I vaguely remember reading it attributed to P\'olya.} called induction a `diabolical technique' of proving something. 
+
+    I will try to discover this identity.
+\end{reflection}
+\begin{proof}
+    We use mathematical induction to prove that the proposition 
+    \[
+        P(n):0\cdot1+1\cdot2+2\cdot3+\dots+(n-1)\cdot n=\frac{(n-1)\cdot n\cdot(n+1)}{3}
+    \]
+
+    is true $\forall n\in\mathbb{N}$.
+
+    It is straightforward to see that
+
+    \[
+        \frac{(n-1)\cdot\boldsymbol{n}\cdot(n+1)}{3}+n\cdot\boldsymbol{(n+1)}=\frac{(n-1)\cdot n\cdot(n+1)+3n\cdot(n+1)}{3}=\frac{n\cdot\boldsymbol{(n+1)}\cdot(n+2)}{3}
+    \]
+    , from which the proof follows.
+\end{proof}
+
+\begin{reflection}[A Slightly Less Diabolical Way]
+    We can easily deduce the following from the left-hand side of equation [\ref{eq:1.2+2.3+...}] (note the indices of the sum; they are from $0$ to $n-1$):
+    \begin{equation*}
+        1\cdot2+2\cdot3+3\cdot4+\dots+(n-1)\cdot n=\sum_{i=1}^{n-1}i(i+1)=\sum_{i=1}^{n-1}(i^2+i)\\
+    \end{equation*}
+    \begin{equation*}
+        =\frac{(n-1)n(2n-1)}{6}+\frac{(n-1)n}{2}=\frac{(n-1)n\cdot2(n+1)}{6}=\frac{(n-1)n(n+1)}{3}
+    \end{equation*}, which was to be demonstrated.
+
+    If, on the other hand, the left-hand side were:
+    \[
+        1\cdot2+2\cdot3+3\cdot4+\dots+\boldsymbol{n\cdot (n+1)}
+    \]
+    , the closed-form formula would be:
+    \[
+        \sum_{i=1}^{\boldsymbol{n}}(i^2+i)=\frac{n(n+1)(2n+1)}{6}+\frac{n(n+1)}{2}=\boldsymbol{\frac{n(n+1)(n+2)}{3}}
+    \]
+\end{reflection}
+
+\begin{reflection}[Using a Technique I Learned Previously]
+    \label{ref:finite-diffs}
+    I thought of the previous exercise (\ref{ex:2.1.5}) more generally. It is a finite sum of products of two numbers which are in arithmetic progression:
+    \[
+        S_n=a_1\cdot b_1+a_2\cdot b_2+\dots+a_n\cdot b_n\mid a_1,a_2,\dots,a_n\text{ and }b_1,b_2,\dots,b_n\text {are in A.P.}
+    \]
+    Will we be able to get a generalized result of the sum in terms of $a_1,b_1,n,d_a,d_b$?
+
+    I haven't worked this out on paper yet, but I believe we might be able to generalize! First, let me write down a few terms of our sum for various values of $n$. The leading $+$ in the table cells means we add a new product term to the sum for a previous value of $n$.
+\begin{table}[H] 
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+ \hline
+    1&2&3&4&5&&n\\ \hline
+    \hline
+    \makecell{1$\cdot$2\\2}&\makecell{+2$\cdot$3\\8}&\makecell{+3$\cdot$4\\20}&\makecell{+4$\cdot$5\\40}&\makecell{+5$\cdot$6\\70}&\dots&$+(n-1)\cdot n$\\ \hline
+\end{tabular}
+    \caption{The First Few Terms}
+\end{table}
+
+    Polynomials, one of the most familiar algebraic constructs, can help! Polynomials in a single variable are real-valued functions ($f:\mathbb{R}\to\mathbb{R}$), however, in this case we can look only at the values of polynomials for integral values of its variable (treating the function as $f:\mathbb{N}\to\mathbb{R}$).
+
+    Let $n$ be the variable of the polynomial, which assumes only integral values. Let's assume that the sum $S_n$ is a polynomial\footnote{We get a hint from exercise \ref{ex:2.1.5} anyway.} in $n$. 
+
+    Here are the terms of $S_n$ and various finite differences for various $n$ (we assume a $\cdot$, but don't write it in expressions involving products):
+\begin{table}[H] 
+\centering
+\begin{tabular}{|c|c|c|}
+ \hline
+    $\boldsymbol{n}$&Sum&$\Delta_1$\\ \hline
+    \hline
+    $1$&$S_1=a_1 b_1$&-\\\hline
+    $2$&$S_2=S_1+(a_1+d_a)(b_1+d_b)$&$(a_1+d_a)(b_1+d_b)$\\\hline
+    $3$&$S_3=S_2+(a_1+2d_a)(b_1+2d_b)$&$(a_1+2d_a)(b_1+2d_b)$\\\hline
+    $4$&$S_4=S_3+(a_1+3d_a)(b_1+3d_b)$&$(a_1+3d_a)(b_1+3d_b)$\\\hline
+    $5$&$S_5=S_4+(a_1+4d_a)(b_1+4d_b)$&$(a_1+4d_a)(b_1+4d_b)$\\\hline
+    $\vdots$&$\vdots$&$\vdots$\\\hline
+    ${\scriptstyle n-1}$&${\scriptstyle S_{n-1}=S_{n-2}+(a_1+(n-2)d_a)(b_1+(n-2)d_b)}$&${\scriptstyle (a_1+(n-2)d_a)(b_1+(n-2)d_b)}$\\\hline
+    ${\scriptstyle n}$&${\scriptstyle S_n=S_{n-1}+(a_1+(n-1)d_a)(b_1+(n-1)d_b)}$&${\scriptstyle (a_1+(n-1)d_a)(b_1+(n-1)d_b)}$\\\hline
+\end{tabular}
+    \caption{Terms of the Sum and First Finite Differences}
+    \label{tab:a1b1+a2b2+...1}
+\end{table}
+
+\begin{table}[H] 
+\centering
+\begin{tabular}{|c|c|c|}
+ \hline
+    $\boldsymbol{n}$&$\Delta_2$&$\Delta_3$\\ \hline
+    \hline
+    $1$&-&-\\\hline
+    $2$&-&-\\\hline
+    $3$&$a_1d_b+b_1d_a+3d_ad_b$&-\\\hline
+    $4$&$a_1d_b+b_1d_a+5d_ad_b$&$2d_ad_b$\\\hline
+    $5$&$a_1d_b+b_1d_a+7d_ad_b$&$2d_ad_b$\\\hline
+    $\vdots$&$\vdots$&$\vdots$\\\hline
+    $n-1$&$a_1d_b+b_1d_a+(2n-5)d_ad_b$&$2d_ad_b$\\\hline
+    $n$&$a_1d_b+b_1d_a+(2n-3)d_ad_b$&$2d_ad_b$\\\hline
+\end{tabular}
+    \caption{Terms of Second and Third Finite Differences}
+    \label{tab:a1b1+a2b2+...2}
+\end{table}
+
+    The technique is called `finite differences.' We get a sequence of terms (which are partial sums), $S_i$. Then, $\Delta_i=S_i-S_{i-1}\forall i\mid 2\leq i\leq n$ are called the first finite differences. The differences in first differences are called second finite differences ($\Delta^2_i$), and so on.
+
+
+    \textbf{According to a theorem, if the $n^{th}$ finite differences, $\Delta_n$'s, are the same, the degree of the polynomial generating the terms is also $n$} (and vice versa).
+
+    Therefore, the polynomial in $n$ whose coefficients we seek is:
+    \begin{equation}
+        \label{eq:poly-we-seek}
+        c_0+c_1n+c_2n^2+c_3n^3\mid c_3\ne0
+    \end{equation}
+
+    We find the coefficients by considering the terms of the sum we know. We only make one change for the ease of calculation: Make\footnote{This is only to adjust $n$ so that it works for all cases. For example, in the given sum $1\cdot2+2\cdot3+3\cdot4+\dots+(n-1)\cdot n$, with only one term (the first one) the sum is $1\cdot 2=2$, but if we substitute $n=1$ in $\frac{(n-1)n(n+1)}{3}$, we get $0$. We work around this problem, by making the first term $0\cdot0=0$.} the first term of the sum $0\cdot 0$. :
+\begin{table}[H] 
+\centering
+\begin{tabular}{|c|c|c|}
+ \hline
+    $\boldsymbol{n}$&Expression$c_0+c_1n+c_2n^2+c_3n^3$&Value\\\hline
+    \hline
+    $1$&$c_0+c$&$0$\\\hline
+    $2$&$$&$a_1+b_1$\\\hline
+    $3$&$$&$a_1+b_1+(a_1+d)\cdot(b_1+d)$\\\hline
+    $4$&$$&$$\\\hline
+\end{tabular}
+\end{table}
+
+
+\end{reflection}
+\begin{exercise}
+    \label{ex:2.1.6}
+    Use the method of the young Gauss to give a third proof of the formula in exercise \ref{ex:2.1.2}.
+\end{exercise}
+\textbf{Solution}. The generalization of the concrete example (when $n=1000$) is easy.
+\begin{exercise}
+    \label{ex:2.1.7}
+    How would the young Gauss prove the formula 
+    \begin{equation}
+        \label{eq:1+3+...+2n-1}
+        1+3+5+\dots+(2n-1)=n^2
+    \end{equation}
+    for the sum of the first $n$ odd numbers?
+\end{exercise}
+\textbf{Solution}.
+\begin{proof}
+    We prove it the Gauss way.
+\begin{align*}
+    S  & =1      &+3      &+\dots&+(2n-1)&\\
+    S  & =(2n-1) &+(2n-3) &+\dots&+     1&\\
+    2S & =2n     &+2n      &+\dots&+2n
+\end{align*}
+There are $n$ addends in $2S$, each of which is $2n$. Therefore,
+\[
+    2S=2n\times n
+\]
+\[
+    \therefore S=n^2
+\]
+\end{proof}
+\begin{exercise}
+    \label{ex:2.1.8}
+    Prove that the sum of the first $n$ squares $1+4+9+\dots+n^2$ is $\frac{n(n+1)(2n+1)}{6}$.
+\end{exercise}
+\begin{reflection}
+    This is a classic problem in number theory and the technique of finite differences can be applied to it. A blind application of the young Gauss's insight does not work immediately. There are several subproblems here. Why doesn't Gauss's technique work as is? Is the product $n(n+1)(2n+1)$ divisible by $6\forall n\in\mathbb{N}$ (it must be, because, otherwise the sum of integers won't be an integer)?
+
+    
+\end{reflection}
+\textbf{Solution}.
+It's pretty straightforward to prove using induction and finite differences.
+\begin{exercise}
+    \label{ex:2.1.9}
+    Prove that the sum of the first $\mathit{n}$ powers of $\mathit{2}$ (starting with $\mathit{1=2^0}$) is $\mathit{2^n-1}$.
+\end{exercise}
+\textbf{Solution}.
+\begin{reflection}
+    Here, the technique of polynomials does not work because the sum is expected to be exponential in $n$.
+\end{reflection}
+Using induction, it's fairly easy to see that if
+\[
+    \sum_{i=0}^{n-1}2^i=\underbrace{1+2+4+\dots+2^{n-1}}_{n\text{ powers of $2$}}=2^n
+\]
+, then 
+\[
+    \boldsymbol{1+2+4+\dots+2^{n-1}}+2^n=\boldsymbol{2^n}+2^n=2\times2^n=2^1\times2^n=2^{n+1}
+\]
+, and the proof follows from induction.
+
+The book then explains an inductive argument that the number of subsets of an $n$-set, $\mathbb{S}$, is $2^n$. The argument revolves around fixing an element $a$ of the set and then considering the number of subsets ($2^{n-1}$) of the set $\mathbb{S}-\{a\}$.
+
+\begin{exercise}
+    \label{ex:2.1.10}
+    Use induction to prove Theorem \ref{th:number-of-strings} (the number of strings of length $n$ composed of $k$ given elements is $k^n$) and Theorem \ref{th:n-perms} (the number of permutations of a set with $n$ elements is $n!$).
+\end{exercise}
+\textbf{Solution}. Inductive arguments are straightforward.
+\begin{exercise}
+    \label{ex:2.1.11}
+    Use induction on $n$ to prove the "handshake theorem" (the number of handshakes between $n$ people is $\frac{n(n-1)}{2}$).
+\end{exercise}
+\textbf{Solution}. 
+\[
+    \underbrace{\frac{(n-1)(n-2)}{2}}_{\text{num of handshakes between n-1 people}}+\overbrace{(n-1)}^{\text{num of handshakes of nth person}}=\frac{n(n-1)}{2}
+\]
+\begin{exercise}
+    \label{ex:2.1.12}
+    Read carefully the following induction proof:
+
+    ASSERTION: $n(n+1)$ is an odd number for every $n$.
+
+    PROOF: Suppose that this is true for $n-1$ in place of $n$; we prove it for $n$, using the induction hypothesis. We have
+\[
+    n(n+1)=(n-1)n+2n
+\]
+Now here $(n-1)n$ is odd by the induction hypothesis and $2n$ is even.  Hence $n(n+1)$ is the sum of an odd number and an even number and it is odd.
+
+The assertion that we `proved' is obviously wrong for $n=10:10\cdot11=110$ is even. 
+
+What is wrong with the proof?
+\end{exercise}
+\textbf{Solution}.
+
+The `proof' does not prove the mundane base case! For an inductive proof to be valid, we must show that it holds for a base case like, for example, $n=0$ or $n=1$. For both these values, the product $n(n+1)$ fails to be odd. Therefore, the proof is bogus.
+\begin{exercise}
+    \label{ex:2.1.13}
+Read carefully the following induction proof:
+
+    ASSERTION: If we have $n$ lines in a (2-D?) plane, no two of which are parallel, then they all go through one point.
+
+PROOF: The assertion is true for one line (and also for $2$, since we
+have assumed that no two lines are parallel). 
+
+Suppose that it is true for any set of $n-1$ lines. We are going to prove that it is also true for $n$ lines, using this induction hypothesis.
+
+    So consider a set $\mathbb{S}=\{a,b,c,d,\dots\}$ of $n$ lines in the plane, no two of which are parallel. Delete the line $c$; then we are left with a set $\mathbb{S'}$ of $n-1$ lines, and obviously, no two of these are parallel. So we can apply the induction hypothesis and conclude that there is a point $P$ such that all the lines in $\mathbb{S'}$ go through $P$. In particular, $a$ and $b$ go through $P$, and so $P$ must be the point of intersection of $a$ and $b$.
+
+    Now put $c$ back and delete $d$, to get a set $\mathbb{S''}$ of $n-1$ lines. Just as above, we can use the induction hypothesis to conclude that these lines go through the same point $P'$; but just as above, $P'$ must be the point of intersection of $a$ and $b$. Thus $P'=P$. But then we see that $c$ goes through $P$. The other lines also go through $P$ (by the choice of $P$), and so all the $n$ lines go through $P$.  
+
+    But the assertion we `proved' is clearly wrong; where is the error?
+\end{exercise}
+\textbf{Solution}.
+
+Very clever! However, the `proof' does not show if the line $c$ passes through the point of intersection $P$ of $a,b$: we temporarily delete $c$, and when it reappears we assume that it passes through $P$. If $c$ did pass through $P$ before it was deleted, the argument is valid because we are considering a specific case that all $n$ lines are passing through $P$. But what about the legitimate case that $c$ does not pass through $P$?
+
+\begin{reflection}
+    That took some time. I was a bit annoyed by that problem!
+
+    Time to check answers, but I'll revisit that. \tbd
+\end{reflection}
+\section{Comparing and Estimating Numbers}
+\epigraph[source={pg. 30}]{
+    It is nice to have formulas (closed-form) for certain numbers (for example, for the number $n!$ of permutations of $n$ elements), but it is often more important to have a rough idea about how large these numbers are. For example, how many digits does $100!$ have?
+
+    Let us start with simpler questions. Which is larger, $n$ or $\dbinom{n}{2}$?
+}
+
+The trick to answer that simpler question is to take the ratio:$\frac{\dbinom{n}{2}}{n}=\frac{\frac{n(n-1)}{2}}{n}=\frac{n-1}{2}$. Since this ratio increases arbitrarily as $n$ increases, the value of $\binom{n}{2}$ becomes much more than $n$.
+\begin{exercise}
+    \label{ex:2.2.1}
+    \begin{enumerate}[label=(\alph*)]
+        \item \label{221-i1}Prove that 
+            \[
+                2^n > \binom{n}{3}\text{ if } n\geq3.
+            \]
+        \item Use \ref{221-i1} to prove that $\frac{2^n}{n^2}$ becomes arbitrarily large as $n$ becomes large.
+    \end{enumerate}
+\end{exercise}
+\textbf{Solution}.
+    \begin{enumerate}[label=(\alph*)]
+        \item \label{221-i1-sol}
+            \begin{proof}
+Consider the two sequences ($\forall n\in\mathbb{N}\mid n\geq3$):
+\begin{align*}
+    &8,16,32,64,128,\dots,&2^{n-1},&2^n\tag{s1}\label{eq:221-s1}\\
+    &1,\;4,\;10,20,\;\boldsymbol{35},\dots,&\binom{n-1}{3},&\binom{n}{3}\tag{s2}\label{eq:221-s2}\\
+    &3,\;4,\;\;5,\;\;6,\;\;\;\boldsymbol{7},\dots,&n-1,&n
+\end{align*}
+In the sequence (\ref{eq:221-s1}), every term is double its predecessor: $a_{n+1}=2\times a_n\forall n\geq3$. In the sequence (\ref{eq:221-s2}), however, the ratio is 
+\[
+    \frac{\binom{n+1}{3}}{\binom{n}{3}}=\frac{\frac{(n+1)\cancel{n(n-1)}}{\cancel{3!}}}{\frac{\cancel{n(n-1)}(n-2)}{\cancel{3!}}}=\frac{n+1}{n-2}
+\]
+
+            It can be easily shown that $\frac{n+1}{n-2}\boldsymbol{<2\;\forall n>5}$. And we see that the first four terms (when $n=3,4,5,6$) of the (\ref{eq:221-s1}) are all greater than the corresponding terms of (\ref{eq:221-s2}). There is no $n\geq3$ for which $\dbinom{n}{3}$ is greater than or equal to $2^n$. Starting from $64$, we keep doubling to get subsequent terms of (\ref{eq:221-s1}), whereas starting from $20$, we multiply by a number less than $2$ to get subsequent terms of (\ref{eq:221-s2}). Therefore, $2^n > \binom{n}{3}\;\forall n\geq3$.
+    \end{proof}
+
+
+\item 
+    \begin{proof}
+        For $\dbinom{n}{3}=\frac{n(n-1)(n-2)}{3}$ to be greater than $n^2$, $n>8$. Since, from \ref{221-i1-sol} it follows that $2^n$ is greater than $\dbinom{n}{3}$, which in turn is greater than $n^2\;\forall n>8$, it follows that $2^n>n^2\;\forall n>8$.
+    \end{proof}
+    \end{enumerate}
+
+
+It is difficult to estimate the value of $n!$. One crude range for its value is clear:
+\[
+    1\times\underbrace{2\times2\times2\times\dots\times2}_{n-1\text{ times}}\leq1\times2\times3\times\dots\times n\leq 1\times\underbrace{n\times n\times n\times\dots\times n}_{n-1\text{ times}}
+\]
+i.e.,
+\[
+    2^{n-1}\leq n!\leq n^{n-1}
+\]
+\begin{exercise}
+    \label{ex:2.2.2}
+    Use induction to prove that
+    \[
+        n!>2^n\;\forall n\geq4
+    \]
+\end{exercise}
+\textbf{Solution}.
+\begin{proof}
+    We use mathematical induction.
+
+    Base case: For $n=4$, $n!>2^n$. The base case does not hold for $n<4$.
+
+    Inductive hypothesis: Let $P(n)$: $n!>2^n$ be true for some $k>4$. Then, $(k+1)!=(k+1)k!>(k+1)2^k$.
+
+    \[
+        \therefore(k+1)!>\frac{k+1}{2}2^{k+1}
+     \]
+
+     But $\forall k>4$, 
+     \[
+         \frac{k+1}{2}>\frac{4+1}{2}>2>1
+     \]
+     \[
+         \therefore(k+1)!>2^{k+1}
+     \]
+\end{proof}
+
+There is a formula that gives a very good approximation of $n!$ We state it without proof, since the proof (although not terribly difficult) needs calculus.
+
+\begin{theorem}[Stirling's Formula or Stirling's Approximation]
+    \label{th:stirling-formula}
+    \[
+        n!\sim(\frac{n}{e})^n\sqrt{2{\pi}n}
+    \]
+\end{theorem}
+
+    Here $\pi=3.1415926\dots$ is the area of unit circle, $e=2.71828\dots$ is the base of the natural logarithm, and $\sim$ means approximate equality in the precise sense that 
+    \[
+        \lim_{n\to\infty}\frac{n!}{(\frac{n}{e})^n\sqrt{2{\pi}n}}=1
+    \]
+
+    (that is, the two quantities are asymptotic.)
+
+\begin{reflection}
+    Stirling's formula (\ref{th:stirling-formula}) is amazing. How does one go about creating it? Should I check its Wikipedia page, or ask ChatGPT about it?
+
+    I better learn calculus well!
+
+    Even so, Stirling's Approximation is unlike usual closed-form formulas; you must find $n^n$ in order to find $n!$. However, taking logarithms on both sides helps in certain cases. For instance, 
+    \[
+        \ln{n!}=n\ln{n}-n+O(\ln{n})
+    \]
+\end{reflection}
+
+We have seen before (section \ref{sec:approx-num-subsets}) that the number of digits in the decimal representation of any number is its logarithm to base $10$ rounded up. We can utilize it to find the number of decimal digits in $100!$. From the statement of Stirling's approximation for $n=100$,
+
+\[
+    100!\approx(\frac{100}{e})^{100}\sqrt{200\pi}
+\]
+\[
+    \therefore\log_{10}{100!}\approx157.96964174385386
+\]
+
+Thus, the number of digits in $100!$ is $158$.
+\section{Inclusion-Exclusion}
+\begin{reflection}
+    This book usually introduces a new topic by way of a problem!
+\end{reflection}
+\epigraph[
+    width={\linewidth},
+    quote style={\upshape}
+]{
+    In a class of $40$, many students are collecting the pictures of their favorite rock stars. 
+
+    Eighteen students have a picture of the Beatles, $16$ students have a picture of the Rolling Stones and $12$ students have a picture of Elvis Presley (this happened a long time ago, when we were young). There are $7$ students who have pictures of both the Beatles and the Rolling Stones, $5$ students who have pictures of both the Beatles and Elvis Presley, and $3$ students who have pictures of both the Rolling Stones and Elvis Presley.  Finally, there are $2$ students who possess pictures of all three groups. 
+
+    Question: How many students in the class have no picture of any of the rock groups?
+}
+\begin{reflection}
+    This is the grade-school Venn-diagram problem. The answer is $7$.
+\end{reflection}
+
+The book also describes one solution.  However, it states:
+\epigraph[source={pg. 30},
+    quote style={\itshape}]{
+        We can not find any error in this answer [$7$], looking at it from any direction.  But learning from our previous experience, we must be much more careful: We have to give an exact proof!
+}
+\begin{reflection}
+    And then it demonstrates how to find the answer using the \emph{Inclusion-Exclusion formula}. I was seeing it for the first time, and it felt enigmatic. I also wondered if this formula was designed exclusively to solve problems like this one.
+
+    It makes use of exercise \ref{ex:1.3.3}: \emph{The number of even subsets of a nonempty $n$-set is equal to the number of its odd subsets.} However, that observation alone is not enough to set up Inclusion-Exclusion.
+
+    I will try to generalize the principle, although I am still looking for my own explanation of how it works. We consider a universe of elements, which is a set, $\mathbb{U}$, and three sets, $\mathbb{A,B,C}$.
+
+    Let us have $n$ elements in the universe, that is, $\lvert\mathbb{U}\rvert=n$. Every object is a member of either $0,1,2,$ or $3$ of the three sets.
+
+    The Inclusion-Exclusion formula then states that
+    \begin{equation}
+        \label{eq:inclusion-exclusion-formula-3-sets-alt}
+        n-(n_{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}})+(n_{\mathbb{A}\cap\mathbb{B}}+n_{\mathbb{B}\cap\mathbb{C}}+n_{\mathbb{C}\cap\mathbb{A}})-n_{\mathbb{A}\cap\mathbb{B}\cap\mathbb{C}}=n_{\mathbb{U}\setminus{\mathbb{A}\cup\mathbb{B}\cup\mathbb{C}}}
+    \end{equation}
+
+    Actually, I like the following form better:
+    \begin{equation}
+        \label{eq:inclusion-exclusion-formula-3-sets}
+        n=n_{\mathbb{U}\setminus{\mathbb{A}\cup\mathbb{B}\cup\mathbb{C}}}+(n_{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}})-(n_{\mathbb{A}\cap\mathbb{B}}+n_{\mathbb{B}\cap\mathbb{C}}+n_{\mathbb{C}\cap\mathbb{A}})+n_{\mathbb{A}\cap\mathbb{B}\cap\mathbb{C}}
+    \end{equation}
+
+    Applying equation [\ref{eq:inclusion-exclusion-formula-3-sets}] to the above problem, we get:
+    \[
+        40=x+(18+16+12)-(7+5+3)-2
+    \]
+    \[
+        \therefore x=40-46+15-2=7
+    \]
+    If we only had two sets, $\mathbb{A,B}$, then it takes the form:
+    \begin{equation}
+        \label{eq:inclusion-exclusion-formula-2-sets}
+        n=n_{\mathbb{U}\setminus{\mathbb{A}\cup\mathbb{B}}}+(n_{\mathbb{A}}+n_{\mathbb{B}})-n_{\mathbb{A}\cap\mathbb{B}}
+    \end{equation}
+
+    The 2-set formula \ref{eq:inclusion-exclusion-formula-2-sets}, when stated in words, is clear: To calculate the number of elements in the universe $n$, we start with the elements that are not members of any of the sets (that is, they belong to the set $\mathbb{U}$ minus the union of $\mathbb{A}$ and $\mathbb{B}$: $\mathbb{U}\setminus(\mathbb{A}\cup\mathbb{B})$) and add to it the number of elements in $\mathbb{A}$ and the number of elements in $\mathbb{B}$, but in doing so, we add each element common to both the sets twice; therefore we must subtract the number of common elements from the sum, $n_{\mathbb{A}\cap\mathbb{B}}$.
+
+    This process can be continued to any finite number of sets. Adopting it to four sets $\mathbb{A,B,C,D}$:
+    \textcolor{red}{
+    \begin{equation}
+        \begin{aligned}
+        n&=n_{\mathbb{U}\setminus{\mathbb{A}\cup\mathbb{B}\cup\mathbb{C}}\cup\mathbb{D}}\\
+         &\quad+(n_{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}}+n_{\mathbb{D}})\\
+         &\quad-(n_{\mathbb{A}\cap\mathbb{B}}+n_{\mathbb{B}\cap\mathbb{C}}+n_{\mathbb{C}\cap\mathbb{D}}+n_{\mathbb{D}\cap\mathbb{A}})\\
+         &\quad+(n_{\mathbb{A}\cap\mathbb{B}\cap\mathbb{C}}+n_{\mathbb{A}\cap\mathbb{B}\cap\mathbb{D}}+n_{\mathbb{B}\cap\mathbb{C}\cap\mathbb{D}})\\
+         &\quad-(n_{\mathbb{A}\cap\mathbb{B}\cap\mathbb{C}\cap\mathbb{D}})
+        \end{aligned}
+            \tag{wrong-n-2-subsets}
+        \label{eq:inclusion-exclusion-formula-4-sets-wrong}
+    \end{equation}
+     }
+     Since these notes are also a journal of sorts, I admit that I went wrong here and I realized my mistake \textbf{only after checking my answers} for an exercise that appeared later in this section (see exercise \ref{ex:2.3.1} below). Clearly, I didn't consider all the $2$-subsets ($\binom{4}{2}=6$) of the $4$-set\footnote{And I can't believe that!}. The correct formula is: 
+    \begin{equation}
+        \begin{aligned}
+            n&=n_{\mathbb{U}\setminus{\mathbb{A\cup B\cup C\cup D}}}\\
+            &\quad+(n_{{\mathbb{A}}+n_{\mathbb{B}}+n_{\mathbb{C}}+n_{\mathbb{D}})}\\
+            &\quad-(n_{{\mathbb{A\cap B}}+n_{\mathbb{A\cap C}}+n_{\mathbb{A\cap D}}+n_{\mathbb{B\cap C}}+n_{\mathbb{B\cap D}}+n_{\mathbb{C\cap D}})}\\
+            &\quad+(n_{{\mathbb{A\cap B\cap C}}+n_{\mathbb{A\cap B\cap D}}+n_{\mathbb{A\cap C\cap D}}+n_{\mathbb{B\cap C\cap D}})}\\
+         &\quad-(n_{\mathbb{A\cap B\cap C\cap D}})
+        \end{aligned}
+        \label{eq:inclusion-exclusion-formula-4-sets}
+    \end{equation}
+\end{reflection}
+\begin{exercise}
+    \label{ex:2.3.1}
+    In a class of all boys, $18$ boys like to play chess, $23$ like to play soccer, $21$ like biking and $17$ like hiking. The number of those who like to play both chess and soccer is $9$. We also know that $7$ boys like chess and biking, $6$ boys like chess and hiking, $12$ like soccer and biking, $9$ boys like soccer and hiking, and finally $1$2 boys like biking and hiking. There are $4$ boys who like chess, soccer, and biking, $3$ who like chess, soccer, and hiking, $5$ who like chess, biking, and hiking, and $7$ who like soccer, biking, and hiking. Finally there are $3$ boys who like all four activities. In addition we know that everybody likes at least one of these activities. How many boys are there in the class?
+\end{exercise}
+\textbf{Solution}.
+\begin{mybox}[Sloppiness!]
+We apply equation [\ref{eq:inclusion-exclusion-formula-4-sets-wrong}], treating $\mathbb{A}$ as chess players, $\mathbb{B}$ as soccer players, $\mathbb{C}$ as bikers, and $\mathbb{D}$ as hikers. We get:
+\begin{align*}
+    n&=0\\
+    &\quad+(18+23+21+17)\\
+    &\quad-(9+7+6+12)\\
+    &\quad+(4+3+5+7)\\
+    &\quad-3\\
+    \therefore n&=79-34+19-3\\
+    \therefore n&=61
+\end{align*}
+\end{mybox}
+
+\begin{reflection}
+    When you get too comfortable, you become sloppy! Grrr!
+\end{reflection}
+We apply equation [\ref{eq:inclusion-exclusion-formula-4-sets}], treating $\mathbb{A}$ as chess players, $\mathbb{B}$ as soccer players, $\mathbb{C}$ as bikers, and $\mathbb{D}$ as hikers. We get:
+\begin{align*}
+    n&=0\\
+    &\quad+(18+23+21+17)\\
+    &\quad-(9+7+6+12+\boldsymbol{9+12})\\
+    &\quad+(4+3+5+7)\\
+    &\quad-3\\
+    \therefore n&=79-55+19-3\\
+    \therefore n&=40
+\end{align*}
+\section{Pigeonholes}
+Using a catchy question, "Can we find in New York two persons having the same number of strands of hair?\footnote{We need to assume something. We assume that no New Yorker has more than half a million hair strands and the population of New York is estimated to be 10 million.}", the book introduces this rather obvious, but powerful principle. Surprisingly, there are plenty of practical situations where this principle applies. The exposition is highly readable\footnote{Such proofs, whose verification is impossible, are called \emph{pure existence proofs}}.
+\begin{definition}[The Pigeonhole Principle]
+    \label{def:php}
+    If we have $n$ boxes (pigeonholes) and we place more than $n$ objects (pigeons) into them, then there will be at least one box that contains more than one object.
+\end{definition}
+\begin{reflection}[Reinterpretation]
+    Luckily, this story of a genius of combinatorics, Lajos Pósa, appeared on my Twitter feed \cite{posa-story}. I am reproducing it verbatim:
+\vspace{5mm}
+
+\hrule
+
+In 1959, Paul Erdős met a Hungarian boy who was not then twelve years old. His name was Lajos Pósa.  During lunch, Erdős gave him a problem that had once taken him about ten minutes to solve.
+
+Choose any $n+1$ distinct positive integers from $1$ to $2n$. Prove that at least two must be relatively prime.
+
+Pósa continued eating his soup. Then he noticed something wonderfully simple. Arrange the integers into pairs:
+
+$(1,2),(3,4),(5,6),\dots,(2n−1,2n)$.
+
+There are only $n$ pairs. If you select $n+1$ distinct integers, at least one pair must be selected completely. And any two consecutive integers are relatively prime.
+
+Problem solved.
+
+According to an account reproduced by David Wells, Pósa saw the idea in about half a minute. Erdős was so impressed that he compared the boy's insight to Gauss's celebrated childhood arithmetic feat. What makes this story memorable is the contrast. A problem that appears to demand number theory yields to one elementary observation and the pigeonhole principle.
+
+Sometimes a beautiful mathematical proof is simply the right way to look at the numbers. And sometimes that insight arrives before the soup is finished.
+
+\vspace{5mm}
+
+\hrule
+
+\end{reflection}
+
+\epigraph[source={Pg. 35}]{
+Very often, the above statement is formulated using pigeons and their holes, and is referred to as the Pigeonhole Principle. The Pigeonhole Principle is simple indeed: Everybody understands it immediately. Nevertheless, it deserves a name, since we use it very often as the basic tool of many proofs. We will see many examples for the use of the Pigeonhole Principle, but to show you its power, we discuss one of them right away. This is not a theorem of any significance; rather, and exercise whose solution is given in detail.
+}
+\textbf{Exercise.} We shoot $50$ shots at a square target, the side of which is $70$ cm long. We are quite a good shot, because all of our shots hit the target.  Prove that there are two bullet holes that are closer than $15$ cm.
+\textbf{Solution}.
+\begin{reflection}
+    I was seeing this problem for the first time. Although I know the pigeonhole principle, I find it difficult to begin to make a good argument. Is it because two dimensions are involved? If 10 shots fired were all on a single line $70$ cm long, then using the principle, we can see that two are less than $7.5$ cm apart.
+
+    Should I think of a grid? Should I think of a `smaller version' of the problem? Thus, if the target were a square of side $7$ cm, we fired $5$ shots that all hit the target, will there be two bullet holes closer than $1.5$ cm? Or is that minimum distance more? 
+
+    Why is it difficult to apply what I seem to have understood of the pigeonhole principle (which sounds obvious) to this problem, even when I saw it applied to the problem of the number of hair strands of New Yorkers and to the Erdős-Pósa problem?
+
+    I call this a problem with `far transfer' of learned information and suspect it troubles many humans. Is a sufficiently trained artificial neural network (ANN) expected to do better than humans in such cases? Where does the critical insight that makes the solution self-explanatory (of the kind that the young Gauss or young Pósa demonstrated) come from? If an artificial neural network can't solve this problem, is it safe to conclude that its training is far too less? Assuming an ANN can't solve this solved problem, are the arguments applicable to its incapacity also applicable to that of humans who have a brain with a connectionist architecture of organic molecules?
+
+    Should I derive motivation from organizational principles suggested by George Pólya in his wonderful little book (sitting in front me on my desk), \emph{How to Solve It} \cite{polya-htsi}? Is there a battery of techniques that we apply in some order?
+\end{reflection}
+
+\begin{reflection}
+    This problem has stalled my progress. I am close to seeing the textbook solution; my patience has waned.
+
+    However, as I sat grimacing, disillusioned by this problem, perhaps because it is \textbf{Friday, the 13th} November today, I suddenly remembered an observation made in a book, The Clock We Live On \cite{asimov-clock}, by Issac Asimov: There is a Friday the 13th in every year. Can we use the pigeonhole principle to prove it?
+\end{reflection}
+
+\textbf{
+    Imagine that our target is an old chessboard. One row and one column of it has fallen off, so it has $\boldsymbol{49}$ squares. The board received $\boldsymbol{50}$ shots, so there must be a square that received at least two shots (putting bullet holes in pigeonholes). We claim that these two shots are closer to each other than $15\;$cm.
+}
+\begin{reflection}
+    Those three lines clear everything up! I am embarrassed that I, a lifelong chess player--albeit a mediocre one, couldn't make this connection to a wonderfully crafted problem (even when I was familiar with the pigeonhole principle)!
+\end{reflection}
+
+The book then formally (using contradiction) proves what is intuitively clear: No two points in a square $10\;\text{cm}\times10\;\text{cm}$ can be more than $15\;\text{cm}$, or to be precise, $10\sqrt{2}\;\text{cm}$ (the length of its diagonal) apart. That proof is instructive too. It then says:
+\epigraph[source={Pg. 36, 37}]{
+    If this is the first time you have seen this type of proof, you may be surprised: we did not argue directly to prove what we wanted, but instead assumed that the assertion was not true, and then using these additional assumptions, we argued until we got a contradiction. This form of proof is called \textbf{indirect}, and it is quite often used in mathematical reasoning, as we will see throughout this book. (Mathematicians are strange creatures, one may observe: They go into long arguments based on assumptions they know are false, and their happiest moments are when they find a contradiction between statements they have proved.)
+}
+\begin{exercise}
+    \label{ex:2.4.1}
+    Prove that we can select $20$ New Yorkers who all have the same number of strands of hair.
+\end{exercise}
+\textbf{Solution}. 
+\begin{proof}
+    We argue indirectly.
+
+    We assume that every New Yorker has any number of hair strands in the range $[1,500000]$ and the population of NYC is ten million. We (hypothetically) carry out the experiment on every New Yorker and note down the number of their hair strands. This generates a one-to-many mapping Number of hair strands $\mapsto$ Number of people having that many hair strands: $N_h\mapsto N_p$.
+
+If every value of $N_h$ (between $1$ and $500000$) is mapped to a value less than $20$, the total number of people in NYC would be less than $500000\times20=10000000$. This contradicts our assumption that the population of NYC is ten million. Therefore, there must be at least one mapping $N_{h_1}\mapsto N_{p_1}\mid N_{p_1}\geq20$. We can then select $20$ from among them (all of whom have exactly $N_{h_1}$ hair strands).
+\end{proof}
+
+\section{The Twin Paradox and the Good Old Logarithm}
+
+\epigraph[source={Pg. 37}]{
+    Having taught the Pigeonhole Principle to his class, the professor decides to play little game: "I bet that there are two of you who have the same birthday! What do you think?" Several students reply immediately: "There are 366 possible birthdays, so you could only conclude this if there were at least 367 of us in the class! But there are only 50 of us, and so you'd lose the bet." Nevertheless, the professor insists on betting, and he wins.
+
+How can we explain this? 
+
+The first thing to realize is that the Pigeonhole Principle tells us that with 367 students in the class, the professor \textbf{always} wins the bet. But this is uninteresting as bets go; it is enough for him that he has a good chance of winning. With 366 students, he may already lose; could it be that with only 50 students he still has a good chance of winning?
+
+The surprising answer is that even with as few as $23$ students, his chance of winning is slightly larger than $50\%$. We can view this fact as a "Probabilistic Pigeonhole Principle", but the usual name for it is the Twin Paradox.
+}
+
+\begin{reflection}
+    I wonder why it is called `Twin Paradox'. Shouldn't it be `Birthday Paradox', or `Birthday-buddy Paradox'?
+\end{reflection}
+The number of "birthday sequences" of $50$ students, like 
+\[
+    \underbrace{25\text{ Dec}}_{1}, \underbrace{7\text{ May}}_{2},\dots,\underbrace{16\text{ Jan}}_{50}
+\]
+is
+\begin{equation}
+    \label{eq:num-bday-seq}
+    n^k=366\times366\times\dots\times366=366^{50}
+\end{equation}
+The professor loses his bet when the $50$ students all have different birthdays. The number of losing birthday sequences is 
+\begin{equation}
+    \label{eq:num-losing-bday-seq}
+    ^nP_k=366\times365\times\dots\times(366-50+1)=366\times365\times364\times\dots\times317
+\end{equation}
+The probability that the professor loses, $L_p$, is
+\begin{align}
+    \label{eq:losing-prob}
+    L_p=\frac{^nP_k}{n^k}
+\end{align}
+Therefore, the probability that the professor wins, $W_p$, is
+\begin{align}
+    \label{eq:winning-prob}
+    W_p=1-L_p=1-\frac{^nP_k}{n^k}
+\end{align}
+
+We can readily determine this probability for $n=366,k=50$, but there's fun in \emph{estimating} the  value in the general case.
+
+Consider the quotient, $R_{L_p}$, which is the reciprocal of $L_p$:
+\begin{align}
+    \label{eq:RLp}
+    R_{L_p}=\frac
+    {\overbrace{n^k}^{\text{number of $k$-strings composed of $n$ given elements}}} 
+    {\underbrace{^nP_k}_{\text{number of ordered $k$-subsets of an $n$-set}}}=
+    \frac{
+        n\times{n}\times{n}\times\dots\times{n}
+    }{
+        n\times(n-1)\times(n-2)\times\dots\times(n-k+1)
+    }
+\end{align}
+
+The quotient in equation \ref{eq:RLp} is that of two numbers that are each a product of $k$ terms. Each term in the numerator is greater than the corresponding term in the denominator. This means that $R_{L_p}$ is greater than $1$. However, it is not at all apparent by how much. 
+
+Logarithms let us turn multiplications of terms into additions of more complicated ones:
+\begin{align}
+    \label{eq:lnRLp}
+    \ln{R_{L_p}}=\ln\frac{n}{n-1}+\ln\frac{n}{n-2}+\dots+\ln\frac{n}{n-k+2}+\ln\frac{n}{n-k+1}
+\end{align}
+
+So, we have reduced it to the summation of logarithms of certain fractions. Rather than getting exact answers, making a good approximation often helps. What are the useful bounds for $\ln{x}$? Here's a lemma in that regard:
+
+\begin{lemma}[Bounds for $\ln{x}$]
+    $\frac{x-1}{x}\leq\ln{x}\leq x-1\;\forall{x>0}$.
+\end{lemma}
+
+\begin{reflection}
+    Thanks to Desmos, I plotted the three functions; they clearly display the bounds.
+\begin{figure}[H]
+  \centering
+    \includegraphics[scale=0.3]{images/three-graphs}
+    \caption{$y=1-\frac{1}{x},y=\ln{x},y=x-1$. $\ln{x}$ is \emph{squeezed between} the other two.}
+  \label{fig:three-graphs}
+\end{figure}
+
+    It's not clear why these two functions were chosen as bounds. However, they seem to help find a closed-form formula for our expression \ref{eq:lnRLp} for $R_{L_p}$.
+\end{reflection}
+
+Using the lower bound for a typical sum of \ref{eq:lnRLp} we get:
+\[
+    \ln\frac{n}{n-j}\geq\frac{\frac{n}{\cancel{n-j}}-1}{\frac{n}{\cancel{n-j}}}
+\]
+i.e.,
+\[
+    \ln\frac{n}{n-j}\geq\frac{j}{n}
+\]
+
+From this and equation \ref{eq:lnRLp}, it follows that ($j$ goes from $1$ to $k-1$):
+\begin{align}
+    \ln{R_{L_p}}&\geq\frac{1}{n}+\frac{2}{n}+\dots+\frac{k-2}{n}+\frac{k-1}{n}\notag\\
+    \therefore\ln{R_{L_p}}&\geq\frac{1+2+\dots+(k-2)+(k-1)}{n}\notag\\
+    \therefore\ln{R_{L_p}}&\geq\frac{(k-1)k}{2n}\label{eq:lnRLplb}
+\end{align}
+
+Estimating the upper bound:
+\[
+    \ln{\frac{n}{n-j}}\leq\frac{n}{n-j}-1\leq\frac{j}{n-j}
+\]
+
+is complicated because the denominator is different for every $j$. However, we can do a trick of selecting the lowest of all denominators for every fraction clearly without affecting the sum. If something is smaller than $\frac{j}{n-j}$, it is also smaller than $\frac{j}{n-k+1}$ if $n-k+1$ is smaller than $n-j$ for every $j$ we consider.
+\begin{align}
+    \therefore\ln{R_{L_p}}&\leq\frac{1}{n-k+1}+\frac{2}{n-k+1}+\dots+\frac{k-1}{n-k+1}\notag\\
+                          &\leq\frac{(k-1)k}{2(n-k+1)}
+    \label{eq:lnRLpub}
+\end{align}
+
+From equations \ref{eq:lnRLplb} and \ref{eq:lnRLpub}, we get
+\[
+    \frac{(k-1)k}{2n}\leq\ln{R_{L_p}}\leq\frac{(k-1)k}{2(n-k+1)}
+\]
+And
+\begin{align}
+    \label{eq:lnRLpbounds}
+    e^{\frac{(k-1)k}{2n}}\leq{R_{L_p}}\leq{e^{\frac{(k-1)k}{2(n-k+1)}}}
+\end{align}
+
+For $k=50,n=366$, we get
+\[
+    28.4172\leq{R_{L_p}}\leq{47.6724}
+\]
+
+\[
+    \therefore0.03519\geq{L_p}\geq0.02098
+\]
+or,
+\[
+    -0.03519\leq{-L_p}\leq-0.02098
+\]
+that is,
+\[
+    1-0.03519\leq{1-L_p}\leq1-0.02098
+\]
+that is,
+\[
+    96.481\%\leq{W_p}\leq97.902\%
+\]
+
+The exact value is $96.686\%$.
+
+Thus, the professor can expect to lose only about 3 times in 100 attempts!
+
+\section*{Review Exercises}
+\begin{exercise}
+    \label{ex:2.5.1}
+    What is the following sum?
+    \[
+        \frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\dots+\frac{1}{(n-1)\cdot{n}}
+    \]
+    Experiment, conjecture the value, and then prove it by induction.
+\end{exercise}
+\textbf{Solution}. There are $n-1$ terms in the summation. So, this summation is
+\[
+    \sum_{i=1}^{n-1}\frac{1}{i\cdot(i+1)}
+\]
+Experimentation shows that
+\begin{enumerate}
+    \item For $n=1,\text{sum}=0$
+    \item For $n=2,\text{sum}=\frac{1}{2}$
+    \item For $n=3,\text{sum}=\frac{2}{3}$
+    \item For $n=4,\text{sum}=\frac{3}{4}$
+\end{enumerate}
+
+In general, we expect the sum to be $\frac{n-1}{n}$. The inductive proof is straightforward.
+
+\begin{reflection}
+    It's more challenging when induction proofs require us to first find the closed-form formula that we prove using the diabolical technique!
+\end{reflection}
+\begin{exercise}
+    \label{ex:2.5.2}
+    What is the following sum?
+    \[
+        0\cdot\binom{n}{0}+1\cdot\binom{n}{1}+2\cdot\binom{n}{2}+\dots+(n-1)\cdot\binom{n}{n-1}+n\cdot\binom{n}{n}
+    \]
+    Experiment, conjecture the value, and then prove it. (Try to prove it by induction and also by combinatorial arguments.)
+\end{exercise}
+\textbf{Solution}. 
+\begin{reflection}
+    As usual, this problem stunned me; I was seeing it for the first time. I decided to try it out on `small numbers\footnote{See Richard Guy's exciting paper on this topic, \emph{The Strong Law of Small Numbers} \cite{guy1988}.}.' Here's my exploration:
+\begin{figure}[H]
+  \centering
+    \includegraphics[scale=0.3]{images/n2ton-s}
+    \caption{Small Experiments to Determine the Sum in exercise \ref{ex:2.5.2}}
+  \label{fig:n2ton}
+\end{figure}
+
+I conjecture that the sum is 
+    \[
+        \frac{n}{2}\cdot2^n
+    \]
+
+    Now comes the hard part of proving it using a combinatorial argument.
+
+    I believe I have found the inductive proof that uses the combinatorial identity \ref{eq:n-1ck-1} in its inductive hypothesis, because we must express $\dbinom{k+1}{i}$ in terms of $\dbinom{k}{i}$. However, it is expected to be too long to type in its entirety. The general idea is:
+
+    Given 
+    \[
+        0\cdot\binom{k}{0}+1\cdot\binom{k}{1}+\dots+(k-1)\cdot\binom{k}{k-1}+k\cdot\binom{k}{k}=\frac{k}{2}\cdot2^k
+    \]
+    we want to show that
+    \[
+        0\cdot\binom{k+1}{0}+1\cdot\binom{k+1}{1}+\dots+(k-1)\cdot\binom{k+1}{k-1}+k\cdot\binom{k+1}{k}+(k+1)\binom{k+1}{k+1}\text{ equals }\frac{k+1}{2}\cdot2^{k+1}
+    \]
+
+    The right-hand side of the above equation simplifies to $(k+1)\cdot2^k=k\cdot2^k+2^k$.
+
+    \tbd
+\end{reflection}
+\begin{exercise}
+    \label{ex:2.5.3}
+    Prove the following identities:
+    \begin{enumerate}[label=\alph*)]
+        \item 
+            \begin{equation}
+                \label{idt:ap-gp-series}
+                1\cdot2^0+2\cdot2^1+3\cdot2^2+\dots+n\cdot2^{n-1}=(n-1)\cdot2^n+1
+            \end{equation}
+        \item
+            \begin{equation}
+                \label{idt:sum-of-cubes}
+                1^3+2^3+3^3+\dots+n^3=\frac{n^2(n+1)^2}{4}
+            \end{equation}
+        \item 
+            \begin{equation}
+                \label{idt:sum-3ton}
+                1+3+9+\dots+3^{n-1}=\frac{3^n-1}{2}
+            \end{equation}
+
+    \end{enumerate}
+\end{exercise}
+\textbf{Solution}. 
+\begin{reflection}
+    Identity \ref{idt:ap-gp-series} is the closed-form formula for the so-called \emph{arithmetico-geometric} series. I am curious about the general case:
+    \[
+        a\cdot{g}+(a+d)\cdot{gr}+(a+2d)\cdot{gr^2}+\dots+(a+(n-1)d)\cdot{gr^{n-1}}
+    \]
+    I wonder why the authors chose not to let readers conjecture the formula first and then prove it using induction. Revealing the answer makes it easier!
+
+    What, if any, can be combinatorial arguments to prove these identities?
+\end{reflection}
+    \begin{enumerate}[label=\alph*)]
+        \item An inductive proof is rather straightforward. We realize 
+            \[
+                [(\boldsymbol{k-1})2^{\boldsymbol{k}}+1]+(k+1)2^k=k2^k-\cancel{2^k}+1+k2^k+\cancel{2^k}=2k2^k+1=\boldsymbol{k}2^{\boldsymbol{k+1}}+1
+            \]
+            proving the hypothesis.
+
+            I am more interested in solving the general case!
+
+        \item For this one, we can use the finite differences (reflection \ref{ref:finite-diffs}) `hammer', because the closed-form formula is a polynomial in $n$. An inductive proof also feels straightforward. I omit it here.
+            
+            Another observation: The above sum of the first $n$ perfect cubes equals the square of the $n^{\text{th}}$ \emph{triangular number}, which is the sum of the first $n$ natural numbers: $\frac{n(n+1)}{2}$.
+
+            Also, assuming the closed-form formula, we observe that the difference between the sum $S_n$ of the first $n$ perfect cubes and the sum $S_{n-1}$ of the first $n-1$ perfect cubes is the $n^{\text{th}}$ perfect cube itself:
+            \[
+                S_n-S_{n-1}=\frac{n^2(n+1)^2}{4}-\frac{(n-1)^2n^2}{4}=\frac{n^2}{4}(2n)(2)=n^3
+            \]
+        \item This one is the a geometric series
+            \[
+                a+ar+ar^2+\dots+ar^{n-1}
+            \]
+            which can be shown to evaluate to 
+            \[
+                \frac{a(r^n-1)}{r-1}
+            \]
+            by a Gauss-like trick. Substitute $a=1,r=3$ above, and we get the desired result.
+    \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.4}
+    Prove by induction on $n$ that
+
+    \begin{enumerate}[label=\alph*)]
+        \item $n^2-1$ is a multiple of $4$ if $n$ is odd.
+        \item $n^3-n$ is a multiple of $6$ for every $n$.
+    \end{enumerate}
+
+\end{exercise}
+\textbf{Solution}.  
+    \begin{enumerate}[label=\alph*)]
+        \item This is equivalent to proving that $(2k-1)^2-1=4k^2-4k+\cancel{1}-\cancel{1}=4\cdot k(k-1)$ is a multiple of $4$ for any integer $k$, which it is. The inductive argument is straightforward.
+        \item We use induction on $n$.
+            \begin{proof}
+                Proposition $\mathbb{P}(n):\exists m\in\mathbb{N}\mid n^3-n=6m\;\forall n\in\mathbb{N}$.
+
+                Base case: Let $n=1$. Then, $\mathbb{P}(1)$ asks us to find $m$ such that $1^3-1=0$ is a multiple of $6$. $m=0$. Therefore, the proposition holds for $n=1$.
+
+                Inductive Hypothesis: Let $\mathbb{P}(n)$ hold for some natural number $n=k$. Then,
+                \[
+                    \exists{m}\in\mathbb{N}\mid{k^3-k}=6m
+                \]
+                Then, the left-hand side of $\mathbb{P}(k+1)$ would be:
+                \[
+                    (k+1)^3-(k+1)=k^3-k+3k^2+3k=6m+3k(k+1)=6m+3\cdot2r=6(m+r)\;\text{for some }r\in\mathbb{N}
+                \]
+
+                ($3k(k+1)=3\cdot2r=6r$, because $k(k+1)$, the product of two consecutive numbers, is even (from exercise \ref{ex:2.1.1}).)
+                
+            \end{proof}
+    \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.5}
+    There is a class of $40$ girls. There are $18$ girls who like to play chess, and $23$ who like to play soccer. Several of them like biking. The number of those who like to play both chess and soccer is $9$. There are $7$ girls who like chess and biking, and $12$ who like soccer and biking. There are $4$ girls who like all three activities.  In addition we know that everybody likes at least one of these activities. How many girls like biking?
+\end{exercise}
+\textbf{Solution}. Applying the Inclusion-Exclusion formula for 3 sets (equation \ref{eq:inclusion-exclusion-formula-3-sets}), we get $23$:
+\[
+    40=0+18+23+x-(9+12+7)+4
+\]
+\[
+    \therefore{x}=23
+\]
+\begin{exercise}
+    \label{ex:2.5.6}
+    There is a class of all boys. We know that there are $a$ boys who like to play chess, $b$ who like to play soccer, $c$ who like biking and $d$ who like hiking. The number of those who like to play both chess and soccer is $x$. There are $y$ boys who like chess and biking, $z$ boys who like chess and hiking, $u$ who like soccer and biking, $v$ boys who like soccer and hiking, and finally $w$ boys who like biking and hiking. We don't know how many boys like, e.g., chess, soccer and hiking, but we know that everybody likes at least one of these activities. We would like to know how many boys are in the class.
+    \begin{enumerate}[label=\alph*)]
+        \item Show by an example that this is not determined by what we know.  
+        \item Prove that we can at least conclude that the number of boys in the class is at most $a+b+c+d$, and at least $a+b+c+d-x-y-z-u-v-w$.
+    \end{enumerate}
+\end{exercise}
+\textbf{Solution}. 
+Let's describe it in terms of $17$ sets (the set of all boys in the class and its $16$ subsets) and their cardinalities:
+    \begin{enumerate}
+        \item All boys in the class: $\mathbb{U},\lvert\mathbb{U}\rvert=n$.
+        \item Chess players: $\mathbb{A},\lvert\mathbb{A}\rvert=a$.
+        \item Soccer players: $\mathbb{B},\lvert\mathbb{B}\rvert=b$.
+        \item Bikers: $\mathbb{C},\lvert\mathbb{C}\rvert=c$.
+        \item Hikers: $\mathbb{D},\lvert\mathbb{D}\rvert=d$.
+        \item Chess players and soccer players: $\mathbb{A\cap B},\lvert\mathbb{A\cap B}\rvert=x$.
+        \item Chess players and bikers: $\mathbb{A\cap C},\lvert\mathbb{A\cap C}\rvert=y$.
+        \item Chess players and hikers: $\mathbb{A\cap D},\lvert\mathbb{A\cap D}\rvert=z$.
+        \item Soccer players and bikers: $\mathbb{B\cap C},\lvert\mathbb{B\cap C}\rvert=u$.
+        \item Soccer players and hikers: $\mathbb{B\cap D},\lvert\mathbb{B\cap D}\rvert=v$.
+        \item Bikers and hikers: $\mathbb{C\cap D},\lvert\mathbb{C\cap D}\rvert=w$.
+        \item Chess players, soccer players, and bikers: $\mathbb{A\cap B\cap C},\lvert\mathbb{A\cap B\cap C}\rvert=q_1$.
+        \item Chess players, bikers, and hikers: $\mathbb{A\cap B\cap D},\lvert\mathbb{A\cap B\cap D}\rvert=q_2$.
+        \item Chess players, bikers, and hikers: $\mathbb{A\cap C\cap D},\lvert\mathbb{A\cap C\cap D}\rvert=q_3$.
+        \item Soccer players, bikers, and hikers: $\mathbb{B\cap C\cap D},\lvert\mathbb{B\cap C\cap D}\rvert=q_4$.
+        \item Boys who like \emph{all} of playing chess, playing soccer, biking, \emph{and} hiking:$\mathbb{A\cap B\cap C\cap D},\lvert\mathbb{A\cap B\cap C\cap D}\rvert=q_5$.
+        \item Boys who like \emph{none} of playing chess, playing soccer, biking, \emph{or} hiking. We call this set $\mathbb{O}$, which is the same as the set $\mathbb{U}\setminus\{\mathbb{A\cup B\cup C\cup D}\},\lvert\mathbb{O}\rvert=0$ (since everyone likes at least one of the four).
+    \end{enumerate}
+
+    Using the Inclusion-Exclusion formula for four sets (equation \ref{eq:inclusion-exclusion-formula-4-sets}), we get:
+
+    \begin{equation}
+        \label{eq:4-sets-in-action}
+        \begin{aligned}
+            n&=(0)\\
+             &+(a+b+c+d)\\
+             &-(x+y+z+u+v+w)\\
+             &+(q_1+q_2+q_3+q_4)\\
+             &-(q_5)
+        \end{aligned}
+    \end{equation}
+
+    \begin{enumerate}[label=\alph*)]
+        \item Since we do not know any of $q_1,q_2,q_3,q_4,q_5$, we can't determine $n$. Any example with values that satisfy the constraints for any two arbitrary sets proved in solutions to exercises \ref{ex:1.2.13} and \ref{ex:1.2.15} can demonstrate this fact.
+        \item 
+            \begin{enumerate}[label=\arabic*)]
+                \item Equation \ref{eq:4-sets-in-action} can reach a maximum value for $n$ when the values subtracted reach a minimum. Since these are cardinalities of sets, the minimum value of any of $a,b,\dots,q5$ is $0$. In particular, for the maximum value of $n$, $(x+y+z+u+v+w)$ must be zero which means the summands, because they are all nonnegative, must all be $0$. If they are all zero, by the restrictions above, all of $q_1,q_2,q_3,q_4,q_5$ are zero. Therefore, the maximum value of $n$ is $a+b+c+d$.
+                \item \tbd
+            \end{enumerate}
+    \end{enumerate}
+\begin{exercise}
+    \label{ex:2.5.7}
+    We select $38$ even positive integers, all less than $1000$. Prove that there will be two of them whose difference is at most $26$.
+\end{exercise}
+\textbf{Solution}. 
+\begin{reflection}
+    I spent quite some time on this one. My focus was lost a bit, but I regained composure.
+\end{reflection}
+\begin{proof}
+    We argue indirectly. 
+
+    Let there be no two numbers, of the $38$ numbers we selected, whose difference is at most $26$. This implies that the difference between \emph{any two numbers in is at least $28$}. 
+
+    Since we selected unique positive even numbers in $(0,1000)$, they are totally ordered. We can arrange them in an increasing sequence
+    \[
+        a_1,a_2,\dots,a_{37},a_{38}\mid{a_i}<a_{i+1}\;1\leq{i}\leq{37}
+    \]
+
+    Since $a_1\geq2$,
+    \[
+        a_i\geq2+28(i-1)
+    \]
+    \[
+        \therefore{a_{38}}\geq2+28(37)\geq1038\geq1000
+    \]
+    This is a contradiction. Our assumption "there are no two numbers whose difference is at most $26$" is false. Therefore, in our selection of $38$ numbers, there \emph{are} two whose difference is at most $26$.
+\end{proof}
+\begin{reflection}
+    I believe the proof is correct. In the age of mathematics assisted by A.I., where the millennium problems are falling rapidly\footnote{Riemann Hypothesis was solved in November 2026!}, I feel the need of learning Lean, a proof assistant. I want to read Kevin Hartnett's \emph{The Proof in the Code} \cite{hartnett2026}, hopefully soon. In particular, I want to understand what Lean is all about and how to make sure such small proofs are made \emph{permanent} by coding them in a programming language and verifying them on a computer. Noteworthy also is the essay by Alfred Tarski, Truth and Proof \cite{tarski1969}.
+\end{reflection}
+\begin{exercise}
+    \label{ex:2.5.8}
+    A drawer contains $6$ pairs of black, $5$ pairs of white, $5$ pairs of red, and $4$ pairs of green socks.
+            \begin{enumerate}[label=\arabic*)]
+                \item How many single socks do we have to take out to make sure that we take
+out two socks with the same color?
+                \item How many single socks do we have to take out to make sure that we take out two socks with different colors?
+            \end{enumerate}
+
+\begin{reflection}
+    Must we state if the previous draws return to the drawer? We assume they don't.
+\end{reflection}
+\end{exercise}
+\textbf{Solution}.
+\begin{enumerate}[label=\arabic*)]
+    \item (I guess I knew this kind of problem). We use the Pigenhole Principle. Since there are $4$ colors, if our $4$ single draws are all different color, the fifth draw must be a color matching a previous draw, otherwise, we get a match in the first four draws. In any case, we guarantee that five single draws ensure a matching pair. We imagine single socks as pigeons; a pigeon goes to the pigeonhole (there are 4 pigeonholes) for its color.
+    \item In the unlikely event that all our $12$ single draws are black (the color with the greatest number of pairs), our thirteenth single draw ensures a non-matching pair. We imagine single socks as pigeons; a pigeon resists going to a pigeonhole that is occupied with another pigeon of the same color.
+\end{enumerate}
+

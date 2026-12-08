@@ -1,0 +1,121 @@
+\chapter{Binomial Coefficients and Pascal's Triangle}
+\section{The Binomial Theorem}
+The exposition is worth reproducing verbatim (with some emphasis):
+
+The issue is to compute powers of the simple algebraic expression $(x+y)$ \dots Think of expanding 
+\[
+    (x+y)^5=(x+y)(x+y)(x+y)(x+y)(x+y)
+\]
+\emph{so that we get rid of all parentheses. \textbf{We get each term in the expansion by selecting one of the two terms in each factor, and multiplying them}}. If we choose $x$, say $2$ times, then we must choose $y$ three times, and so we get $x^2y^3$.
+
+\begin{reflection}
+    The above statement in boldface is elegant. I couldn't have thought of that, but I did think of the following binary tree. The expansion is the sum of the multiplications resulting from traversing the graph from the root vertex (E) to any leaf.
+
+\begin{figure}[H]
+  \centering
+\def\treedepth{5}
+\def\xp{2}
+\pgfmathtruncatemacro{\yp}{\treedepth-\xp}
+
+\begin{tikzpicture}[
+    level distance=0.9cm,
+    vertex/.style={circle, fill=black, inner sep=1.5pt},
+    edge label/.style={
+        midway,
+        sloped,
+        above,
+        font=\scriptsize,
+        fill=white,
+        inner sep=1pt
+    }
+]
+
+% Generate all vertices (depth 0 through \treedepth)
+\foreach \d in {0,...,\treedepth} {
+    \pgfmathtruncatemacro{\last}{2^\d-1}
+    \pgfmathsetmacro{\span}{2^(\treedepth-\d)}
+
+    \foreach \k in {0,...,\last} {
+        \pgfmathsetmacro{\x}
+            {((\k+0.5)*\span-2^(\treedepth-1))*0.38}
+        \pgfmathsetmacro{\y}{-\d*0.9}
+
+        \ifnum\d=0
+            \node (n-\d-\k) at (\x,\y) {$E$};
+        \else
+            \node[vertex] (n-\d-\k) at (\x,\y) {};
+        \fi
+    }
+}
+
+% Generate edges, labelled x or y
+\foreach \d in {1,...,\treedepth} {
+    \pgfmathtruncatemacro{\last}{2^\d-1}
+    \pgfmathtruncatemacro{\parentdepth}{\d-1}
+
+    \foreach \k in {0,...,\last} {
+        \pgfmathtruncatemacro{\parent}{floor(\k/2)}
+
+        \ifodd\k
+            \def\choice{y}
+        \else
+            \def\choice{x}
+        \fi
+
+        \draw (n-\parentdepth-\parent)
+            -- (n-\d-\k)
+            node[edge label] {$\choice$};
+    }
+}
+% Label the selected leaf
+\pgfmathtruncatemacro{\leaf}{2^\yp-1}
+
+% Label the corresponding leaf
+\node[anchor=north, font=\tiny, text=red]
+    at ([yshift=-3pt]n-\treedepth-\leaf.south)
+    {$x^{\xp}y^{\yp}$};
+
+% Identify the factors
+\foreach \d in {1,...,\treedepth} {
+    \pgfmathsetmacro{\y}{-(\d-0.5)*0.9}
+    \node[anchor=east, font=\small]
+        at (-6.3,\y) {Factor \d: $(x+y)$};
+}
+
+\end{tikzpicture}
+\caption{Tikz Picture (Code by ChatGPT) Illustrating the Expansion of $(x+y)^5$}
+\label{fig:expansion-of-(x+y)^5}
+\end{figure}
+
+\end{reflection}
+
+How many times do we get this same term ($x^2y^3$)? Clearly, as many times as the number of ways to select the three factors that supply $y$ (the remaining supply $x$).  Thus we have to choose three factors out of $5$, which can be in $\dbinom{5}{3}$ ways.
+
+Hence the expansion of $(x+y)^5$ looks like this:
+\[
+    (x+y)^5=\binom{5}{0}x^5+\binom{5}{1}x^4y+\binom{5}{2}x^3y^2+\binom{5}{3}x^2y^3+\binom{5}{4}xy^4+\binom{5}{5}y^5
+\]
+We can apply this argument in general to obtain the \emph{Binomial Theorem}:
+\begin{theorem}[The Binomial Theorem]
+    \label{thm:binomial}
+    The coefficient of $x^{n-k}y^k$ in the expansion of $(x+y)^n$ is $\dbinom{n}{k}$.
+
+    In other words, we have the identity
+    \[
+        (x+y)^n=\binom{n}{0}x^n+\binom{n}{1}x^{n-1}y+\binom{n}{2}x^{n-2}y^2+\dots+\binom{n}{n-1}xy^{n-1}+\binom{n}{n}y^n
+    \]
+\end{theorem}
+
+This important identity was discovered by the famous Persian poet and mathematician Omar Khayyam.
+
+\begin{reflection}
+    It doesn't matter, but it is mildly interesting that the authors choose to use $\binom{n}{k}$ as the coefficient of $x^{\boldsymbol{n-k}}y^k$. Since $\binom{n}{k}$ equals $\binom{n}{n-k}$, isn't it easier to treat $\binom{n}{k}$ as the coefficient of the term $x^\boldsymbol{k}y^{n-k}$?
+\end{reflection}
+
+If we have $x=1,y=1$, we get:
+\begin{equation}
+    \label{id:2^n-with-bin-thm}
+    2^n=\binom{n}{0}+\binom{n}{1}+\dots+\binom{n}{n-1}+\binom{n}{n}
+\end{equation}
+
+
