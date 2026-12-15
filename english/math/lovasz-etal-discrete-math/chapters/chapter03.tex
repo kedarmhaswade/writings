@@ -109,7 +109,15 @@ We can apply this argument in general to obtain the \emph{Binomial Theorem}:
 This important identity was discovered by the famous Persian poet and mathematician Omar Khayyam.
 
 \begin{reflection}
-    It doesn't matter, but it is mildly interesting that the authors choose to use $\binom{n}{k}$ as the coefficient of $x^{\boldsymbol{n-k}}y^k$. Since $\binom{n}{k}$ equals $\binom{n}{n-k}$, isn't it easier to treat $\binom{n}{k}$ as the coefficient of the term $x^\boldsymbol{k}y^{n-k}$?
+    It doesn't matter, but it is mildly interesting that the authors choose to use $\binom{n}{k}$ as the coefficient of $x^{\boldsymbol{n-k}}y^k$. Since $\binom{n}{k}$ equals $\binom{n}{n-k}$, isn't it easier to treat $\binom{n}{n-k}$ as the coefficient of the term $x^\boldsymbol{k}y^{n-k}$?
+
+    Perhaps because it is easier to write the binomial formula as a summation with the powers of $x$ as $x^{n-i}$:
+    \begin{equation}
+        \label{eq:bin-thm-as-sum}
+        (x+y)^n=\sum_{i=0}^{n}\binom{n}{\boldsymbol{i}}x^{\boldsymbol{n-i}}y^i
+    \end{equation}
+    ?
+    I guess it's just a matter of preference.
 \end{reflection}
 
 If we have $x=1,y=1$, we get:
@@ -126,4 +134,23 @@ If we have $x=1,y=1$, we get:
 \end{exercise}
 \textbf{Solution}. 
 
+\tbd
+\begin{exercise}
+    \label{ex:3.1.2}
+    \begin{enumerate}[
+            label=\alph*),
+        ]
+        \item Prove the identity
+            \[
+                \binom{n}{0}-\binom{n}{1}+\binom{n}{2}-\binom{n}{3}+\dots=0
+            \]
+            (The sum ends with $\binom{n}{n}=1$, with a sign depending upon the parity of $n$).
+        \item This identity is obvious when $n$ is odd. Why?
+    \end{enumerate}
+\end{exercise}
+\textbf{Solution}.  (I want to do b) first.)
+\begin{itemize}
+    \item b)
+    \item a)
+\end{itemize}
 
